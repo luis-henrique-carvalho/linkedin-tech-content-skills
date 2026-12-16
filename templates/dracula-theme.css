@@ -1,0 +1,221 @@
+:root {
+  /* Dracula Editorial (Unificado Carrossel + Infográficos 800x1000) */
+  --dracula-bg: #242632;
+  --dracula-bg-deep: #191b23;
+  --dracula-bg-dark: #1c1e27;
+  --dracula-surface: #282a36;
+  --dracula-border: #353849;
+  --dracula-border-subtle: #313444;
+  --dracula-line: #6272a4;
+  --dracula-fg: #f8f8f2;
+  --dracula-muted: #cbd5e1;
+  --dracula-subtle: #94a3b8;
+
+  /* Acentos harmônicos */
+  --dracula-cyan: #8be9fd;
+  --dracula-green: #50fa7b;
+  --dracula-orange: #ffb86c;
+  --dracula-pink: #ff79c6;
+  --dracula-purple: #bd93f9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dracula-bg);
+  color: var(--dracula-fg);
+  font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+}
+
+.mono {
+  font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+}
+
+/* ==================== LAYOUT INFOGRÁFICO (800x1000) ==================== */
+body.canvas-infographic {
+  width: 800px;
+  height: 1000px;
+  overflow: hidden;
+  background: var(--dracula-bg);
+}
+
+svg#scene {
+  display: block;
+  width: 800px;
+  height: 1000px;
+}
+
+/* ==================== LAYOUT CARROSSEL PDF (1080x1350) ==================== */
+@page {
+  size: 1080px 1350px;
+  margin: 0;
+}
+
+body.canvas-carousel {
+  width: 1080px;
+  height: auto;
+  overflow: visible;
+  background: var(--dracula-bg-deep);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+section.slide {
+  position: relative;
+  width: 1080px;
+  height: 1350px;
+  padding: 80px 84px 120px 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--dracula-bg);
+  background-image:
+    radial-gradient(circle at 92% 8%, rgba(189, 147, 249, 0.14), transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+section.slide:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.kicker {
+  font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dracula-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kicker-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dracula-purple);
+  display: inline-block;
+}
+
+.slide-index {
+  font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--dracula-subtle);
+}
+
+.wm-num {
+  position: absolute;
+  top: 90px;
+  right: 76px;
+  font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+  font-size: 210px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(189, 147, 249, 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+  z-index: 2;
+}
+
+.title-xl {
+  font-size: 84px;
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -2px;
+  color: var(--dracula-fg);
+}
+
+.title-lg {
+  font-size: 58px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -1.2px;
+  color: var(--dracula-fg);
+}
+
+.lead {
+  font-size: 32px;
+  line-height: 1.42;
+  font-weight: 400;
+  color: var(--dracula-muted);
+}
+
+.surface {
+  background: var(--dracula-bg-dark);
+  border: 1.5px solid var(--dracula-border);
+  border-radius: 20px;
+  padding: 32px 36px;
+}
+
+.accent-left { border-left: 6px solid var(--dracula-purple); }
+.accent-cyan { border-left: 6px solid var(--dracula-cyan); }
+.accent-green { border-left: 6px solid var(--dracula-green); }
+.accent-pink { border-left: 6px solid var(--dracula-pink); }
+
+.badge-inline {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 10px;
+  background: rgba(189, 147, 249, 0.16);
+  color: var(--dracula-purple);
+  border: 1.5px solid rgba(189, 147, 249, 0.45);
+}
+
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  padding: 0 84px;
+  background: var(--dracula-bg-deep);
+  border-top: 1.5px solid var(--dracula-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 21px;
+  z-index: 3;
+}
+
+.footer-brand {
+  font-weight: 800;
+  color: var(--dracula-fg);
+}
+
+.footer-brand span {
+  font-weight: 500;
+  color: var(--dracula-cyan);
+}
+
+.footer-page {
+  font-family: "Fira Code", "DejaVu Sans Mono", monospace;
+  font-weight: 700;
+  color: var(--dracula-purple);
+}

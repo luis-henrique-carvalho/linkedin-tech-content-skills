@@ -1,0 +1,69 @@
+:root {
+  /* Obsidian Ember/Amber (Padrão Oficial de Infográficos 800x1000) */
+  --term-bg-outer: #0b0c0f;
+  --term-bg: #12141a;
+  --term-bar: #171a22;
+  --term-pane: #161922;
+  --term-node: #1b1f2a;
+  --term-border: #252a36;
+  --term-border-node: #323949;
+  --term-rail-muted: #64748b;
+  --term-ink: #f8fafc;
+  --term-muted: #94a3b8;
+  --term-accent: #f59e0b;
+  --term-accent-tint: rgba(245, 158, 11, 0.11);
+  --term-ember: #f97316;
+  --term-ember-tint: rgba(249, 115, 22, 0.14);
+  --term-ok: #22c55e;
+  --term-ok-tint: rgba(34, 197, 94, 0.12);
+  --term-danger: #ef4444;
+  --term-danger-tint: rgba(239, 68, 68, 0.13);
+}
+
+/* Legado opcional: Terminal Emerald */
+body.theme-emerald {
+  --term-bg-outer: #080b0a;
+  --term-bg: #101514;
+  --term-bar: #161d1b;
+  --term-pane: #141b19;
+  --term-node: #18211f;
+  --term-border: #222d29;
+  --term-border-node: #2e3f39;
+  --term-rail-muted: #64748b;
+  --term-ink: #f4f7f5;
+  --term-muted: #8ca39a;
+  --term-accent: #34d399;
+  --term-accent-tint: rgba(52, 211, 153, 0.12);
+  --term-ember: #34d399;
+  --term-ember-tint: rgba(52, 211, 153, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body.canvas-infographic {
+  width: 800px;
+  height: 1000px;
+  overflow: hidden;
+  background: var(--term-bg-outer);
+  color: var(--term-ink);
+  font-family: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+svg#scene {
+  display: block;
+  width: 800px;
+  height: 1000px;
+}
+
+.sans {
+  font-family: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+.mono {
+  font-family: "Geist Mono", "Fira Code", ui-monospace, monospace;
+}

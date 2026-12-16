@@ -1,0 +1,8 @@
+[project]
+name = "linkedin-tech-content-media"
+version = "0.1.0"
+description = "Deterministic HTML/SVG -> GIF/MP4/PDF and Iconify icon pipeline"
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.50.0",
+]

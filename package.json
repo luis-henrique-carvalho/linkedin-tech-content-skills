@@ -1,0 +1,14 @@
+{
+  "name": "linkedin-tech-content-skills",
+  "version": "1.0.0",
+  "description": "Agent skills & deterministic starter kit for technical LinkedIn content (800x1000 animated GIFs + 1080x1350 PDF carousels)",
+  "type": "module",
+  "scripts": {
+    "check": "node src/cli.mjs check",
+    "lint": "node src/cli.mjs lint",
+    "render": "node src/cli.mjs render",
+    "icons": "node src/cli.mjs icons",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "license": "MIT"
+}
